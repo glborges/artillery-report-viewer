@@ -24,16 +24,35 @@ const LoaderPayload = () => {
     // @ts-ignore
     newfile.text().then((x) => {
       try {
+        console.log("Raw file content length:", x.length);
         var jsonData = JSON.parse(x);
+        console.log("Parsed JSON successfully:", jsonData);
+        console.log("JSON structure check:", {
+          hasAggregate: !!jsonData.aggregate,
+          hasIntermediate: !!jsonData.intermediate,
+          aggregateKeys: jsonData.aggregate ? Object.keys(jsonData.aggregate) : []
+        });
         // @ts-ignore
         context.loadReport(jsonData, newfile.name);
       } catch (err) {
+        console.error("Error loading report:", err);
+        console.error("Error details:", {
+          message: err.message,
+          stack: err.stack,
+          fileContent: x.substring(0, 200) + "..."
+        });
         resetState();
         setHasError(true);
         setTimeout(function () {
           setHasError(false);
         }, 3000);
       }
+    }).catch((err) => {
+      console.error("Error reading file:", err);
+      setHasError(true);
+      setTimeout(function () {
+        setHasError(false);
+      }, 3000);
     });
   };
 

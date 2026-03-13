@@ -19,16 +19,21 @@ const ReportProvider = ({ payloadFile, children }) => {
   };
 
   const loadReport = (jsonData: ReportPayload, fileName: String) => {
+    console.log("loadReport called with:", { fileName, jsonData });
     resetReport();
     var version = getPayloadVersion(jsonData);
+    console.log("Detected version:", version);
     let state = defaultState();
     state.report.name = fileName;
     state.report.version = version;
     // @ts-ignore
     state.report.results = version === 1 ? jsonData : mapToLegacyObject(jsonData);
+    console.log("Mapped results:", state.report.results);
     state.hasCustomMetrics = validateCustomMetrics(jsonData);
+    console.log("Has custom metrics:", state.hasCustomMetrics);
     state.isLoaded = true;
     setViewerState(state);
+    console.log("Report loaded successfully");
   };
 
   const getPayloadVersion = (jsonData: ReportPayload): Number => {
