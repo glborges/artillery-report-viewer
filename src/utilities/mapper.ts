@@ -33,6 +33,7 @@ const _mapToLegacyBaseLevelObject = (src) => {
     rps: {
       mean: 
         getRate("engine.http.response_rate", "http.response_rate") ||
+        getRate("engine.http.request_rate", "http.request_rate") ||
         getRate("engine.socketio.emit_rate", "socketio.emit_rate"),
       count:
         getCounter("engine.http.responses", "http.responses") ||

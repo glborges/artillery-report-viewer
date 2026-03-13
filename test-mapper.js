@@ -83,6 +83,7 @@ const mapToLegacyObject = (src) => {
       rps: {
         mean: 
           getRate("engine.http.response_rate", "http.response_rate") ||
+          getRate("engine.http.request_rate", "http.request_rate") ||
           getRate("engine.socketio.emit_rate", "socketio.emit_rate"),
         count:
           getCounter("engine.http.responses", "http.responses") ||
@@ -111,6 +112,7 @@ try {
   console.log('  - scenariosCreated:', result.aggregate.scenariosCreated);
   console.log('  - requestsCompleted:', result.aggregate.requestsCompleted);
   console.log('  - latency.median:', result.aggregate.latency.median);
+  console.log('  - rps.mean:', result.aggregate.rps.mean);
   console.log('  - HTTP codes:', Object.keys(result.aggregate.codes).join(', '));
   console.log('  - intermediate entries:', result.intermediate.length);
 } catch (err) {
@@ -126,6 +128,7 @@ try {
   console.log('  - scenariosCreated:', result.aggregate.scenariosCreated);
   console.log('  - requestsCompleted:', result.aggregate.requestsCompleted);
   console.log('  - latency.median:', result.aggregate.latency.median);
+  console.log('  - rps.mean:', result.aggregate.rps.mean);
   console.log('  - HTTP codes:', Object.keys(result.aggregate.codes).join(', '));
   console.log('  - intermediate entries:', result.intermediate.length);
 } catch (err) {
