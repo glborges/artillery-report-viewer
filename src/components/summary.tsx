@@ -191,29 +191,15 @@ const Summary = () => {
                             <div className="card-icon">
                                 <i className="fas fa-file-medical-alt"></i>
                             </div>
-                            <p className="card-category">Health &amp; Performance</p>
+                            <p className="card-category">Timeout Errors</p>
                             <h3 className="card-title">
-                                {/* {isLoaded && 
-                                    `${getHealthyStatusText(healthRating)}`
-                                } */}
-                                Coming soon.
+                                {isLoaded && formatNumber(aggregate.errors?.["ETIMEDOUT"] || 0)}
                             </h3>
                         </div>
                         <div className="card-footer">
                             <div className="stats">
-                                Estimated health and performance
+                                Connection timeout errors
                             </div>
-                            {/* { isLoaded && 
-                                <span className="float-right">
-                                    <span className="stats pr-3">Overall Rating:</span>
-                                    {Array(getFilledStars()).fill(<i className="fas fa-star text-warning"></i>)}
-                                    {Array(getEmptyStars()).fill(<i className="far fa-star text-muted"></i>)}
-                                </span>
-                            } */}
-                            <span className="float-right">
-                                <span className="stats pr-3">Overall Rating:</span>
-                                {Array(getEmptyStars()).fill(<i className="far fa-star text-muted"></i>)}
-                            </span>
                         </div>
                     </div>
                 </div>
