@@ -1,6 +1,9 @@
 import React, { useContext, Fragment }  from "react";
 import { ReportContext } from "../../contexts/report-context";
-import { Line } from "@reactchartjs/react-chart.js";
+import { Line } from "react-chartjs-2";
+import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from "chart.js";
+
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
 const GraphReqLoad = () => {
   const context = useContext(ReportContext);
@@ -26,14 +29,14 @@ const GraphReqLoad = () => {
       data: rps_count,
       fill: false,
       borderColor: colors.count,
-      yAxisID: "y-axis-0"
+      yAxisID: "y"
     });
     datasets.push({
       label: "(avg) Requests per second",
       data: rps_mean,
       fill: false,
       borderColor: colors.mean,
-      yAxisID: "y-axis-0"
+      yAxisID: "y"
     });
     return {
       labels: labels,
@@ -51,7 +54,6 @@ const GraphReqLoad = () => {
         { intermediate.length === 0 
         ? <div className="list-group-item text-muted">No Results</div>
         : <div className="card-body">
-          {/* @ts-ignore */}
           <Line data={mapChartData()} options={options} />
           </div>
         }
@@ -62,16 +64,11 @@ const GraphReqLoad = () => {
 
 const options = {
   scales: {
-    yAxes: [
-      {
-        type: "linear",
-        display: true,
-        id: "y-axis-0",
-        ticks: {
-          beginAtZero: true
-        }
-      }
-    ]
+    y: {
+      type: "linear" as const,
+      display: true,
+      beginAtZero: true
+    }
   }
 };
 

@@ -1,7 +1,10 @@
 import React, { useContext, Fragment } from "react";
 import { ReportContext } from "../../contexts/report-context";
-import { Line } from "@reactchartjs/react-chart.js";
+import { Line } from "react-chartjs-2";
+import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from "chart.js";
 import ReportItem from "../../models/report-item";
+
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
 const GraphCodes = () => {
   const context = useContext(ReportContext);
@@ -60,35 +63,35 @@ const GraphCodes = () => {
       data: info,
       fill: false,
       borderColor: colors.info,
-      yAxisID: "y-axis-0"
+      yAxisID: "y"
     });
     datasets.push({
       label: "200s",
       data: good,
       fill: false,
       borderColor: colors.good,
-      yAxisID: "y-axis-0"
+      yAxisID: "y"
     });
     datasets.push({
       label: "300s",
       data: redirects,
       fill: false,
       borderColor: colors.redirects,
-      yAxisID: "y-axis-0"
+      yAxisID: "y"
     });
     datasets.push({
       label: "400s",
       data: badrequests,
       fill: false,
       borderColor: colors.badrequests,
-      yAxisID: "y-axis-0"
+      yAxisID: "y"
     });
     datasets.push({
       label: "500s",
       data: servererrors,
       fill: false,
       borderColor: colors.servererrors,
-      yAxisID: "y-axis-0"
+      yAxisID: "y"
     });
     return {
       labels: labels,
@@ -106,7 +109,6 @@ const GraphCodes = () => {
         { intermediate.length === 0 
         ? <div className="list-group-item text-muted">No Results</div>
         : <div className="card-body">
-          {/* @ts-ignore */}
           <Line data={mapChartData()} options={options} />
           </div>
         }
@@ -117,16 +119,11 @@ const GraphCodes = () => {
 
 const options = {
   scales: {
-    yAxes: [
-      {
-        type: "linear",
-        display: true,
-        id: "y-axis-0",
-        ticks: {
-          beginAtZero: true
-        }
-      }
-    ]
+    y: {
+      type: "linear" as const,
+      display: true,
+      beginAtZero: true
+    }
   }
 };
 

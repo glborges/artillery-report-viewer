@@ -1,6 +1,9 @@
 import React, { useContext, Fragment }  from "react";
 import { ReportContext } from "../../contexts/report-context";
-import { Pie } from "@reactchartjs/react-chart.js";
+import { Pie } from "react-chartjs-2";
+import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
+
+ChartJS.register(ArcElement, Tooltip, Legend);
 
 const GraphTotalCodes = () => {
   const context = useContext(ReportContext);
@@ -68,7 +71,6 @@ const GraphTotalCodes = () => {
         { Object.getOwnPropertyNames(aggregate.codes).length === 0 
         ? <div className="list-group-item text-muted">No Results</div>
         : <div className="card-body">
-          {/* @ts-ignore */}
           <Pie data={mapChartData()} options={options} />
           </div>
         }
@@ -78,7 +80,7 @@ const GraphTotalCodes = () => {
 };
 
 const options = {
-  cutoutPercentage: 50
+  cutout: "50%"
 };
 
 export default GraphTotalCodes;
