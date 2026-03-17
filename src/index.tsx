@@ -1,4 +1,4 @@
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import Routing from "./routing";
 import { ThemeProvider } from "./contexts/theme-context";
@@ -16,4 +16,4 @@ const HostRouter = () => (
   </BrowserRouter>
 );
 
-ReactDOM.render(<HostRouter />, document.getElementById("root"));
+createRoot(document.getElementById("root")!).render(<HostRouter />);

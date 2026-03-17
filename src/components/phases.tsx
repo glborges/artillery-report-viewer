@@ -28,10 +28,10 @@ const Phases = () => {
                     return (
                       <tr key={i}>
                         <td>{item.name || '--'}</td>
-                        <td className="text-right font-weight-extra-bold">{item.duration || '--'}</td>
-                        <td className="text-right font-weight-extra-bold">{item.arrivalRate || '--'}</td>
+                        <td className="text-right font-weight-extra-bold">{String(item.duration) || '--'}</td>
+                        <td className="text-right font-weight-extra-bold">{String(item.arrivalRate) || '--'}</td>
                         {/* <td className="text-right font-weight-extra-bold">{item.rampTo || '--'}</td> */}
-                        <td className="text-right font-weight-extra-bold">{item.maxVusers || '--'}</td>
+                        <td className="text-right font-weight-extra-bold">{String(item.maxVusers) || '--'}</td>
                       </tr>)
                   })}
                 </tbody>

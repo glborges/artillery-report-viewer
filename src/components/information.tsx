@@ -19,7 +19,7 @@ const Information = () => {
           </li>
           <li className="list-group-item d-flex justify-content-between align-items-center">
             Version
-            <span className="float-right font-weight-extra-bold">{version}</span>
+            <span className="float-right font-weight-extra-bold">{String(version)}</span>
           </li>
           <li className="list-group-item d-flex justify-content-between align-items-center">
             Addons
